@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MediPflege">
+<meta name="theme-color" content="#27ae60">
+<title>MediPflege</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2327ae60'/%3E%3Ctext y='75' x='50' text-anchor='middle' font-size='62'%3E💊%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --green: #27ae60;
+  --green-dark: #1e8449;
+  --green-light: #e8f8f0;
+  --bg: #f4faf6;
+  --white: #fff;
+  --gray: #7f8c8d;
+  --red: #e74c3c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* HEADER */
+#header {
+  background: var(--green);
+  color: #fff;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 10px rgba(30,132,73,.25);
+  flex-shrink: 0;
+}
+#header h1 { font-size: 18px; font-weight: 800; letter-spacing: .3px; }
+#header-sub { font-size: 12px; opacity: .8; margin-top: 2px; }
+.status-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #27ae60; box-shadow: 0 0 0 0 rgba(255,255,255,.6);
+  animation: pulse 2s infinite;
+}
+.status-dot.offline { background: #e74c3c; animation: none; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
+  70% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+
+/* CONTENT */
+#content {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+}
+
+/* SETUP VIEW */
+.setup-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.07);
+  margin-bottom: 20px;
+}
+.setup-icon { font-size: 56px; text-align: center; margin-bottom: 14px; }
+.setup-title { font-size: 22px; font-weight: 800; color: var(--green-dark); text-align: center; margin-bottom: 8px; }
+.setup-text { font-size: 14px; color: var(--gray); text-align: center; line-height: 1.6; margin-bottom: 22px; }
+
+.input-group { margin-bottom: 16px; }
+.input-label { font-size: 12px; font-weight: 700; color: var(--green-dark); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+.input {
+  width: 100%; padding: 14px 16px;
+  border: 1.5px solid var(--green-light);
+  border-radius: 14px; font-size: 16px;
+  background: #fafefb; color: #1a1a1a;
+  -webkit-appearance: none;
+}
+.input:focus { outline: none; border-color: var(--green); }
+
+.btn {
+  width: 100%; padding: 18px;
+  background: var(--green); color: #fff;
+  border: none; border-radius: 18px;
+  font-size: 16px; font-weight: 800;
+  letter-spacing: .3px;
+  box-shadow: 0 6px 16px rgba(39,174,96,.35);
+  cursor: pointer;
+}
+.btn:active { transform: scale(.97); }
+.btn-secondary {
+  background: var(--white); color: var(--green);
+  border: 1.5px solid var(--green-light); box-shadow: none;
+}
+
+/* EVENT LIST */
+.event-list { padding-bottom: 20px; }
+.event-item {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  border-left: 4px solid var(--green);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: slideIn .3s ease;
+}
+@keyframes slideIn { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.event-icon { font-size: 32px; }
+.event-body { flex: 1; }
+.event-title { font-size: 15px; font-weight: 700; color: #1a1a1a; }
+.event-sub { font-size: 13px; color: var(--gray); margin-top: 3px; }
+.event-time { font-size: 11px; color: var(--gray); font-weight: 600; }
+
+.empty-state {
+  text-align: center; padding: 60px 20px; color: var(--gray);
+}
+.empty-state .emoji { font-size: 64px; margin-bottom: 14px; opacity: .5; }
+.empty-state h3 { font-size: 18px; font-weight: 700; color: #555; margin-bottom: 8px; }
+.empty-state p { font-size: 14px; line-height: 1.5; }
+
+/* SETTINGS */
+.setting-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+.setting-icon { font-size: 22px; }
+.setting-info { flex: 1; }
+.setting-label { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+.setting-sub { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+/* INSTALL HINT */
+.install-banner {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #fff;
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  display: none;
+}
+.install-banner.show { display: block; }
+.install-banner h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.install-banner p { font-size: 13px; line-height: 1.5; opacity: .95; }
+
+/* TAB BAR */
+#tabs {
+  display: flex; background: var(--white);
+  border-top: 1px solid var(--green-light);
+  flex-shrink: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -2px 10px rgba(0,0,0,.04);
+}
+.tab {
+  flex: 1; padding: 10px 4px;
+  background: none; border: none;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 3px;
+  color: var(--gray); cursor: pointer;
+  font-size: 10px; font-weight: 700;
+}
+.tab-icon { font-size: 22px; opacity: .5; }
+.tab.active { color: var(--green); }
+.tab.active .tab-icon { opacity: 1; }
+.tab.active::before {
+  content: ''; position: absolute; top: 0;
+  width: 36px; height: 3px;
+  background: var(--green); border-radius: 2px;
+}
+.tab { position: relative; padding-top: 13px; }
+
+/* TOAST */
+#toast {
+  position: fixed; bottom: 90px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1a1a1a; color: #fff;
+  padding: 12px 20px; border-radius: 24px;
+  font-size: 14px; font-weight: 600;
+  opacity: 0; transition: all .3s;
+  pointer-events: none; z-index: 100;
+  box-shadow: 0 8px 20px rgba(0,0,0,.3);
+}
+#toast.show { opacity: 1; transform: translateX(-50%); }
+
+.view { display: none; }
+.view.active { display: block; }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div>
+    <h1>💊 MediPflege</h1>
+    <div id="header-sub">Verbinde…</div>
+  </div>
+  <div class="status-dot offline" id="status"></div>
+</div>
+
+<div id="content">
+
+  <!-- SETUP VIEW -->
+  <div class="view active" id="view-setup">
+    <div class="setup-card">
+      <div class="setup-icon">🔔</div>
+      <h2 class="setup-title">Willkommen!</h2>
+      <p class="setup-text">Geben Sie den Topic-Namen ein, den die Patienten-App verwendet. Sie erhalten ab dann eine Push-Benachrichtigung bei jeder Einnahme.</p>
+
+      <div class="input-group">
+        <div class="input-label">Topic-Name</div>
+        <input type="text" class="input" id="topic-input" placeholder="z.B. oma-mueller-2026" autocapitalize="off">
+      </div>
+
+      <button class="btn" onclick="saveTopic()">✓ Verbinden</button>
+    </div>
+
+    <div class="install-banner show" id="install-banner">
+      <h3>📲 Zum Homescreen hinzufügen</h3>
+      <p>Tippen Sie unten auf <strong>Teilen-Symbol</strong> → <strong>„Zum Home-Bildschirm"</strong> — dann läuft MediPflege wie eine echte App mit Push-Benachrichtigungen!</p>
+    </div>
+  </div>
+
+  <!-- EVENTS VIEW -->
+  <div class="view" id="view-events">
+    <div id="events"></div>
+    <div class="empty-state" id="empty-events" style="display: none">
+      <div class="emoji">📋</div>
+      <h3>Noch keine Einnahmen</h3>
+      <p>Hier erscheinen alle bestätigten Medikamente-Einnahmen vom Patienten.</p>
+    </div>
+  </div>
+
+  <!-- SETTINGS VIEW -->
+  <div class="view" id="view-settings">
+    <div class="setting-card">
+      <div class="setting-icon">🏷️</div>
+      <div class="setting-info">
+        <div class="setting-label">Topic-Name</div>
+        <div class="setting-sub" id="settings-topic">–</div>
+      </div>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-icon">🔔</div>
+      <div class="setting-info">
+        <div class="setting-label">Benachrichtigungen</div>
+        <div class="setting-sub" id="notif-status">Wird geprüft…</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <button class="btn btn-secondary" onclick="requestNotificationPermission()">
+        🔔 Benachrichtigungen erlauben
+      </button>
+    </div>
+
+    <div style="margin-top: 12px;">
+      <button class="btn btn-secondary" onclick="testNotification()">
+        🧪 Test-Benachrichtigung
+      </button>
+    </div>
+
+    <div style="margin-top: 12px;">
+      <button class="btn btn-secondary" style="color: var(--red); border-color: #fee;" onclick="resetApp()">
+        🔄 Topic ändern / Zurücksetzen
+      </button>
+    </div>
+
+    <div style="margin-top: 24px; padding: 20px; background: var(--white); border-radius: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.04);">
+      <h3 style="font-size:14px;font-weight:800;color:var(--green-dark);margin-bottom:10px">💡 Tipps</h3>
+      <p style="font-size:13px;color:var(--gray);line-height:1.6">
+        • <strong>Push-Benachrichtigungen funktionieren am besten</strong>, wenn diese App zum Homescreen hinzugefügt wurde (PWA-Modus).<br><br>
+        • Im Browser-Modus funktionieren Benachrichtigungen nur wenn die App geöffnet ist.<br><br>
+        • <strong>iPhone:</strong> Safari → Teilen → „Zum Home-Bildschirm"
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div id="tabs" style="display:none">
+  <button class="tab active" onclick="showTab('events')">
+    <span class="tab-icon">🔔</span>
+    Benachrichtigungen
+  </button>
+  <button class="tab" onclick="showTab('settings')">
+    <span class="tab-icon">⚙️</span>
+    Einstellungen
+  </button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+
+let topic = localStorage.getItem('medi_topic') || '';
+let events = JSON.parse(localStorage.getItem('medi_events') || '[]');
+let eventSource = null;
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  if (topic) {
+    document.getElementById('view-setup').classList.remove('active');
+    document.getElementById('view-events').classList.add('active');
+    document.getElementById('tabs').style.display = 'flex';
+    document.getElementById('settings-topic').textContent = topic;
+    connectToNtfy();
+    renderEvents();
+  }
+
+  updateNotifStatus();
+
+  // PWA installiert?
+  if (window.matchMedia('(display-mode: standalone)').matches) {
+    document.getElementById('install-banner').classList.remove('show');
+  }
+});
+
+function saveTopic() {
+  const input = document.getElementById('topic-input').value.trim().toLowerCase();
+  if (!input) { toast('⚠️ Bitte Topic-Name eingeben'); return; }
+  if (input.length < 3) { toast('⚠️ Topic-Name zu kurz'); return; }
+  topic = input;
+  localStorage.setItem('medi_topic', topic);
+  document.getElementById('view-setup').classList.remove('active');
+  document.getElementById('view-events').classList.add('active');
+  document.getElementById('tabs').style.display = 'flex';
+  document.getElementById('settings-topic').textContent = topic;
+  requestNotificationPermission();
+  connectToNtfy();
+  renderEvents();
+  toast('✅ Verbunden!');
+}
+
+function connectToNtfy() {
+  if (!topic) return;
+  if (eventSource) eventSource.close();
+
+  document.getElementById('header-sub').textContent = 'Verbinde…';
+  document.getElementById('status').classList.add('offline');
+
+  // ntfy.sh Server-Sent Events Endpoint
+  const url = `https://ntfy.sh/${encodeURIComponent(topic)}/sse`;
+  eventSource = new EventSource(url);
+
+  eventSource.onopen = () => {
+    document.getElementById('header-sub').textContent = 'Verbunden · ' + topic;
+    document.getElementById('status').classList.remove('offline');
+  };
+
+  eventSource.onmessage = (e) => {
+    try {
+      const data = JSON.parse(e.data);
+      if (data.event === 'message') {
+        addEvent({
+          id: data.id,
+          title: data.title || '💊 Medikament eingenommen',
+          message: data.message || '',
+          time: data.time * 1000,
+        });
+      }
+    } catch {}
+  };
+
+  eventSource.onerror = () => {
+    document.getElementById('header-sub').textContent = 'Verbindung unterbrochen…';
+    document.getElementById('status').classList.add('offline');
+    setTimeout(connectToNtfy, 5000);
+  };
+}
+
+function addEvent(ev) {
+  if (events.find(e => e.id === ev.id)) return;
+  events.unshift(ev);
+  events = events.slice(0, 100);
+  localStorage.setItem('medi_events', JSON.stringify(events));
+  renderEvents();
+  showLocalNotification(ev.title, ev.message);
+}
+
+function renderEvents() {
+  const list = document.getElementById('events');
+  const empty = document.getElementById('empty-events');
+  if (events.length === 0) {
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  list.innerHTML = events.map(e => {
+    const t = new Date(e.time);
+    const today = new Date();
+    const isToday = t.toDateString() === today.toDateString();
+    const dateStr = isToday
+      ? 'Heute ' + t.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+      : t.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) + ' ' + t.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    return `
+      <div class="event-item">
+        <div class="event-icon">💊</div>
+        <div class="event-body">
+          <div class="event-title">${escapeHtml(e.title)}</div>
+          <div class="event-sub">${escapeHtml(e.message)}</div>
+        </div>
+        <div class="event-time">${dateStr}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+async function requestNotificationPermission() {
+  if (!('Notification' in window)) {
+    toast('⚠️ Browser unterstützt keine Benachrichtigungen');
+    return;
+  }
+  const perm = await Notification.requestPermission();
+  updateNotifStatus();
+  if (perm === 'granted') toast('✅ Benachrichtigungen aktiviert');
+}
+
+function updateNotifStatus() {
+  const el = document.getElementById('notif-status');
+  if (!('Notification' in window)) {
+    el.textContent = '❌ Nicht unterstützt'; return;
+  }
+  if (Notification.permission === 'granted') {
+    el.textContent = '✅ Aktiviert';
+  } else if (Notification.permission === 'denied') {
+    el.textContent = '❌ Blockiert — in Einstellungen erlauben';
+  } else {
+    el.textContent = '⏳ Noch nicht erlaubt';
+  }
+}
+
+function showLocalNotification(title, body) {
+  if (Notification.permission !== 'granted') return;
+  if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+    navigator.serviceWorker.controller.postMessage({
+      type: 'SHOW_NOTIFICATION', title, body,
+    });
+  } else {
+    try {
+      new Notification(title, { body, vibrate: [300, 100, 300] });
+    } catch {}
+  }
+}
+
+async function testNotification() {
+  if (Notification.permission !== 'granted') {
+    await requestNotificationPermission();
+  }
+  showLocalNotification('🧪 Test-Benachrichtigung', 'So sieht eine Einnahme-Bestätigung aus!');
+  // Auch in Verlauf hinzufügen
+  addEvent({
+    id: 'test-' + Date.now(),
+    title: '🧪 Test-Benachrichtigung',
+    message: 'So sieht eine echte Einnahme aus.',
+    time: Date.now(),
+  });
+  toast('✅ Test gesendet');
+}
+
+function resetApp() {
+  if (!confirm('Topic zurücksetzen? Verlauf wird gelöscht.')) return;
+  localStorage.clear();
+  if (eventSource) eventSource.close();
+  location.reload();
+}
+
+function showTab(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
