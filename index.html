@@ -19,38 +19,34 @@
   --white: #fff;
   --gray: #7f8c8d;
   --red: #e74c3c;
+  --orange: #e67e22;
+  --border: #e0e6ed;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  background: var(--bg);
-  color: #1a1a1a;
-  display: flex;
-  flex-direction: column;
+  background: var(--bg); color: #1a1a1a;
+  display: flex; flex-direction: column;
   padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* HEADER */
 #header {
-  background: var(--green);
-  color: #fff;
+  background: var(--green); color: #fff;
   padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between;
   box-shadow: 0 3px 10px rgba(30,132,73,.25);
   flex-shrink: 0;
 }
-#header h1 { font-size: 18px; font-weight: 800; letter-spacing: .3px; }
+#header h1 { font-size: 18px; font-weight: 800; }
 #header-sub { font-size: 12px; opacity: .8; margin-top: 2px; }
 .status-dot {
   width: 10px; height: 10px; border-radius: 50%;
   background: #27ae60; box-shadow: 0 0 0 0 rgba(255,255,255,.6);
   animation: pulse 2s infinite;
 }
-.status-dot.offline { background: #e74c3c; animation: none; }
+.status-dot.offline { background: var(--red); animation: none; }
 @keyframes pulse {
   0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); }
   70% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
@@ -58,123 +54,24 @@ body {
 }
 
 /* CONTENT */
-#content {
-  flex: 1;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 16px;
-}
+#content { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px; }
 
-/* SETUP VIEW */
-.setup-card {
-  background: var(--white);
-  border-radius: 24px;
-  padding: 28px 24px;
-  box-shadow: 0 4px 20px rgba(0,0,0,.07);
-  margin-bottom: 20px;
-}
-.setup-icon { font-size: 56px; text-align: center; margin-bottom: 14px; }
-.setup-title { font-size: 22px; font-weight: 800; color: var(--green-dark); text-align: center; margin-bottom: 8px; }
-.setup-text { font-size: 14px; color: var(--gray); text-align: center; line-height: 1.6; margin-bottom: 22px; }
-
-.input-group { margin-bottom: 16px; }
-.input-label { font-size: 12px; font-weight: 700; color: var(--green-dark); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
-.input {
-  width: 100%; padding: 14px 16px;
-  border: 1.5px solid var(--green-light);
-  border-radius: 14px; font-size: 16px;
-  background: #fafefb; color: #1a1a1a;
-  -webkit-appearance: none;
-}
-.input:focus { outline: none; border-color: var(--green); }
-
-.btn {
-  width: 100%; padding: 18px;
-  background: var(--green); color: #fff;
-  border: none; border-radius: 18px;
-  font-size: 16px; font-weight: 800;
-  letter-spacing: .3px;
-  box-shadow: 0 6px 16px rgba(39,174,96,.35);
-  cursor: pointer;
-}
-.btn:active { transform: scale(.97); }
-.btn-secondary {
-  background: var(--white); color: var(--green);
-  border: 1.5px solid var(--green-light); box-shadow: none;
-}
-
-/* EVENT LIST */
-.event-list { padding-bottom: 20px; }
-.event-item {
-  background: var(--white);
-  border-radius: 18px;
-  padding: 16px 18px;
-  margin-bottom: 10px;
-  box-shadow: 0 2px 10px rgba(0,0,0,.05);
-  border-left: 4px solid var(--green);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  animation: slideIn .3s ease;
-}
-@keyframes slideIn { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
-.event-icon { font-size: 32px; }
-.event-body { flex: 1; }
-.event-title { font-size: 15px; font-weight: 700; color: #1a1a1a; }
-.event-sub { font-size: 13px; color: var(--gray); margin-top: 3px; }
-.event-time { font-size: 11px; color: var(--gray); font-weight: 600; }
-
-.empty-state {
-  text-align: center; padding: 60px 20px; color: var(--gray);
-}
-.empty-state .emoji { font-size: 64px; margin-bottom: 14px; opacity: .5; }
-.empty-state h3 { font-size: 18px; font-weight: 700; color: #555; margin-bottom: 8px; }
-.empty-state p { font-size: 14px; line-height: 1.5; }
-
-/* SETTINGS */
-.setting-card {
-  background: var(--white);
-  border-radius: 16px;
-  padding: 14px 18px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.05);
-}
-.setting-icon { font-size: 22px; }
-.setting-info { flex: 1; }
-.setting-label { font-size: 14px; font-weight: 700; color: #1a1a1a; }
-.setting-sub { font-size: 12px; color: var(--gray); margin-top: 2px; }
-
-/* INSTALL HINT */
-.install-banner {
-  background: linear-gradient(135deg, var(--green), var(--green-dark));
-  color: #fff;
-  border-radius: 18px;
-  padding: 18px 20px;
-  margin-bottom: 18px;
-  display: none;
-}
-.install-banner.show { display: block; }
-.install-banner h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-.install-banner p { font-size: 13px; line-height: 1.5; opacity: .95; }
-
-/* TAB BAR */
+/* TABS */
 #tabs {
-  display: flex; background: var(--white);
+  display: none; background: var(--white);
   border-top: 1px solid var(--green-light);
   flex-shrink: 0;
   padding-bottom: env(safe-area-inset-bottom);
   box-shadow: 0 -2px 10px rgba(0,0,0,.04);
 }
+#tabs.show { display: flex; }
 .tab {
-  flex: 1; padding: 10px 4px;
+  flex: 1; padding: 12px 4px 8px;
   background: none; border: none;
-  display: flex; flex-direction: column;
-  align-items: center; gap: 3px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
   color: var(--gray); cursor: pointer;
   font-size: 10px; font-weight: 700;
+  position: relative;
 }
 .tab-icon { font-size: 22px; opacity: .5; }
 .tab.active { color: var(--green); }
@@ -184,27 +81,161 @@ body {
   width: 36px; height: 3px;
   background: var(--green); border-radius: 2px;
 }
-.tab { position: relative; padding-top: 13px; }
+
+/* VIEWS */
+.view { display: none; }
+.view.active { display: block; }
+
+/* LOGIN */
+.login-card {
+  background: var(--white); border-radius: 24px; padding: 32px 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  max-width: 380px; margin: 40px auto;
+}
+.logo {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--green); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px; margin: 0 auto 18px;
+  box-shadow: 0 6px 16px rgba(30,132,73,.35);
+}
+.login-title { font-size: 24px; font-weight: 800; color: var(--green-dark); text-align: center; margin-bottom: 6px; }
+.login-sub { font-size: 14px; color: var(--gray); text-align: center; margin-bottom: 24px; }
+
+.label { font-size: 11px; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; margin-top: 12px; display: block; }
+.input {
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid var(--green-light);
+  border-radius: 12px; font-size: 16px;
+  background: #fafefb; color: #1a1a1a;
+  -webkit-appearance: none;
+}
+.input:focus { outline: none; border-color: var(--green); }
+
+.btn {
+  width: 100%; padding: 16px;
+  background: var(--green); color: #fff;
+  border: none; border-radius: 14px;
+  font-size: 16px; font-weight: 800;
+  letter-spacing: .3px;
+  box-shadow: 0 6px 14px rgba(39,174,96,.35);
+  cursor: pointer; margin-top: 20px;
+}
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-secondary {
+  background: var(--white); color: var(--green);
+  border: 1.5px solid var(--green-light); box-shadow: none;
+}
+.btn-link {
+  background: none; color: var(--green); border: none;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  padding: 12px; margin-top: 4px; width: 100%; text-align: center;
+}
+
+.err-box {
+  background: #fff5f5; border-left: 3px solid var(--red);
+  padding: 12px 14px; border-radius: 8px;
+  font-size: 13px; color: #c0392b; font-weight: 600;
+  margin-top: 12px;
+}
+
+/* PATIENT LIST */
+.section-title {
+  font-size: 11px; font-weight: 800; color: var(--gray);
+  text-transform: uppercase; letter-spacing: 1px;
+  margin: 16px 4px 10px;
+}
+.patient-card {
+  background: var(--white); border-radius: 16px;
+  padding: 16px; margin-bottom: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.patient-card:active { transform: scale(.98); }
+.patient-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--green-light); color: var(--green-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800;
+  flex-shrink: 0;
+}
+.patient-info { flex: 1; min-width: 0; }
+.patient-name { font-size: 16px; font-weight: 700; color: #1a1a1a; }
+.patient-meta { font-size: 12px; color: var(--gray); margin-top: 3px; }
+.patient-badge {
+  background: var(--green-light); color: var(--green-dark);
+  padding: 4px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 800;
+}
+.patient-badge.warning { background: #fef3e2; color: var(--orange); }
+.patient-badge.danger  { background: #fee; color: var(--red); }
+
+/* EVENTS / VERLAUF */
+.event-item {
+  background: var(--white); border-radius: 14px;
+  padding: 14px; margin-bottom: 10px;
+  border-left: 4px solid var(--green);
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  animation: slideIn .3s ease;
+}
+@keyframes slideIn { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.event-item.missed  { border-left-color: var(--red); }
+.event-item.skipped { border-left-color: var(--gray); }
+.event-icon { font-size: 28px; }
+.event-body { flex: 1; min-width: 0; }
+.event-title { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+.event-sub { font-size: 12px; color: var(--gray); margin-top: 2px; }
+.event-time { font-size: 11px; color: var(--gray); font-weight: 700; }
+
+/* EMPTY STATES */
+.empty {
+  text-align: center; padding: 60px 24px; color: var(--gray);
+}
+.empty-emoji { font-size: 64px; margin-bottom: 16px; opacity: .5; }
+.empty h3 { font-size: 18px; font-weight: 800; color: #555; margin-bottom: 8px; }
+.empty p { font-size: 14px; line-height: 1.5; }
+
+/* SETTINGS */
+.setting {
+  background: var(--white); border-radius: 14px;
+  padding: 14px 16px; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 1px 6px rgba(0,0,0,.04);
+}
+.setting-icon { font-size: 22px; min-width: 30px; text-align: center; }
+.setting-info { flex: 1; min-width: 0; }
+.setting-label { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+.setting-sub { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+/* PWA BANNER */
+.pwa-banner {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #fff; border-radius: 16px;
+  padding: 16px 18px; margin-bottom: 16px;
+}
+.pwa-banner h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+.pwa-banner p { font-size: 13px; line-height: 1.5; opacity: .95; }
 
 /* TOAST */
 #toast {
-  position: fixed; bottom: 90px; left: 50%;
+  position: fixed; bottom: 100px; left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: #1a1a1a; color: #fff;
-  padding: 12px 20px; border-radius: 24px;
+  padding: 12px 22px; border-radius: 24px;
   font-size: 14px; font-weight: 600;
-  opacity: 0; transition: all .3s;
-  pointer-events: none; z-index: 100;
-  box-shadow: 0 8px 20px rgba(0,0,0,.3);
+  opacity: 0; transition: all .3s; pointer-events: none;
+  z-index: 1000; box-shadow: 0 8px 20px rgba(0,0,0,.3);
 }
 #toast.show { opacity: 1; transform: translateX(-50%); }
-
-.view { display: none; }
-.view.active { display: block; }
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <div id="header">
   <div>
     <h1>💊 MediPflege</h1>
@@ -213,96 +244,83 @@ body {
   <div class="status-dot offline" id="status"></div>
 </div>
 
+<!-- CONTENT -->
 <div id="content">
 
-  <!-- SETUP VIEW -->
-  <div class="view active" id="view-setup">
-    <div class="setup-card">
-      <div class="setup-icon">🔔</div>
-      <h2 class="setup-title">Willkommen!</h2>
-      <p class="setup-text">Geben Sie den Topic-Namen ein, den die Patienten-App verwendet. Sie erhalten ab dann eine Push-Benachrichtigung bei jeder Einnahme.</p>
+  <!-- LOGIN VIEW -->
+  <div class="view active" id="view-login">
+    <div class="login-card">
+      <div class="logo">💊</div>
+      <h2 class="login-title">Willkommen</h2>
+      <p class="login-sub" id="login-mode-sub">Mit Ihrem Konto anmelden</p>
 
-      <div class="input-group">
-        <div class="input-label">Topic-Name</div>
-        <input type="text" class="input" id="topic-input" placeholder="z.B. oma-mueller-2026" autocapitalize="off">
+      <div id="register-fields" style="display:none">
+        <label class="label">Ihr Name</label>
+        <input class="input" id="reg-name" placeholder="z.B. Anna Müller" autocapitalize="words">
       </div>
 
-      <button class="btn" onclick="saveTopic()">✓ Verbinden</button>
-    </div>
+      <label class="label">E-Mail</label>
+      <input class="input" id="email" placeholder="pflege@beispiel.de" type="email" autocomplete="email" autocapitalize="off">
 
-    <div class="install-banner show" id="install-banner">
-      <h3>📲 Zum Homescreen hinzufügen</h3>
-      <p>Tippen Sie unten auf <strong>Teilen-Symbol</strong> → <strong>„Zum Home-Bildschirm"</strong> — dann läuft MediPflege wie eine echte App mit Push-Benachrichtigungen!</p>
+      <label class="label">Passwort</label>
+      <input class="input" id="password" placeholder="••••••" type="password" autocomplete="current-password">
+
+      <div id="err-box" class="err-box" style="display:none"></div>
+
+      <button class="btn" id="btn-submit" onclick="handleAuth()">✓ Anmelden</button>
+      <button class="btn-link" id="btn-switch" onclick="switchMode()">Noch kein Konto? → Registrieren</button>
+      <button class="btn-link" id="btn-reset" onclick="resetPassword()" style="font-size:13px;opacity:.7">Passwort vergessen?</button>
     </div>
+  </div>
+
+  <!-- PATIENTS VIEW -->
+  <div class="view" id="view-patients">
+    <div id="pwa-banner" class="pwa-banner" style="display:none">
+      <h3>📲 Zum Homescreen hinzufügen</h3>
+      <p>Teilen-Symbol ↑ → <strong>„Zum Home-Bildschirm"</strong> für Push-Benachrichtigungen wenn die App geschlossen ist.</p>
+    </div>
+    <div class="section-title">Meine Patienten</div>
+    <div id="patient-list"></div>
   </div>
 
   <!-- EVENTS VIEW -->
   <div class="view" id="view-events">
-    <div id="events"></div>
-    <div class="empty-state" id="empty-events" style="display: none">
-      <div class="emoji">📋</div>
-      <h3>Noch keine Einnahmen</h3>
-      <p>Hier erscheinen alle bestätigten Medikamente-Einnahmen vom Patienten.</p>
-    </div>
+    <div class="section-title">Letzte Benachrichtigungen</div>
+    <div id="events-list"></div>
   </div>
 
   <!-- SETTINGS VIEW -->
   <div class="view" id="view-settings">
-    <div class="setting-card">
-      <div class="setting-icon">🏷️</div>
+    <div class="section-title">Konto</div>
+    <div class="setting">
+      <div class="setting-icon">👤</div>
       <div class="setting-info">
-        <div class="setting-label">Topic-Name</div>
-        <div class="setting-sub" id="settings-topic">–</div>
+        <div class="setting-label" id="settings-name">–</div>
+        <div class="setting-sub" id="settings-email">–</div>
       </div>
     </div>
 
-    <div class="setting-card">
+    <div class="section-title">Benachrichtigungen</div>
+    <div class="setting">
       <div class="setting-icon">🔔</div>
       <div class="setting-info">
-        <div class="setting-label">Benachrichtigungen</div>
+        <div class="setting-label">Status</div>
         <div class="setting-sub" id="notif-status">Wird geprüft…</div>
       </div>
     </div>
 
-    <div style="margin-top: 24px;">
-      <button class="btn btn-secondary" onclick="requestNotificationPermission()">
-        🔔 Benachrichtigungen erlauben
-      </button>
-    </div>
-
-    <div style="margin-top: 12px;">
-      <button class="btn btn-secondary" onclick="testNotification()">
-        🧪 Test-Benachrichtigung
-      </button>
-    </div>
-
-    <div style="margin-top: 12px;">
-      <button class="btn btn-secondary" style="color: var(--red); border-color: #fee;" onclick="resetApp()">
-        🔄 Topic ändern / Zurücksetzen
-      </button>
-    </div>
-
-    <div style="margin-top: 24px; padding: 20px; background: var(--white); border-radius: 18px; box-shadow: 0 2px 8px rgba(0,0,0,.04);">
-      <h3 style="font-size:14px;font-weight:800;color:var(--green-dark);margin-bottom:10px">💡 Tipps</h3>
-      <p style="font-size:13px;color:var(--gray);line-height:1.6">
-        • <strong>Push-Benachrichtigungen funktionieren am besten</strong>, wenn diese App zum Homescreen hinzugefügt wurde (PWA-Modus).<br><br>
-        • Im Browser-Modus funktionieren Benachrichtigungen nur wenn die App geöffnet ist.<br><br>
-        • <strong>iPhone:</strong> Safari → Teilen → „Zum Home-Bildschirm"
-      </p>
-    </div>
+    <button class="btn btn-secondary" onclick="requestPush()" style="margin-top:8px">🔔 Benachrichtigungen erlauben</button>
+    <button class="btn btn-secondary" onclick="testNotification()" style="margin-top:10px">🧪 Test-Benachrichtigung</button>
+    <button class="btn btn-secondary" onclick="logout()" style="margin-top:24px;color:var(--red);border-color:#fee">Abmelden</button>
   </div>
 
 </div>
 
-<div id="tabs" style="display:none">
-  <button class="tab active" onclick="showTab('events')">
-    <span class="tab-icon">🔔</span>
-    Benachrichtigungen
-  </button>
-  <button class="tab" onclick="showTab('settings')">
-    <span class="tab-icon">⚙️</span>
-    Einstellungen
-  </button>
+<!-- TABS -->
+<div id="tabs">
+  <button class="tab active" data-view="patients" onclick="showTab(this)"><span class="tab-icon">👥</span>Patienten</button>
+  <button class="tab" data-view="events" onclick="showTab(this)"><span class="tab-icon">🔔</span>Verlauf</button>
+  <button class="tab" data-view="settings" onclick="showTab(this)"><span class="tab-icon">⚙️</span>Einstellungen</button>
 </div>
 
 <div id="toast"></div>
@@ -310,199 +328,494 @@ body {
 <script>
 'use strict';
 
-let topic = localStorage.getItem('medi_topic') || '';
-let events = JSON.parse(localStorage.getItem('medi_events') || '[]');
-let eventSource = null;
+// ════════════════════════════════════════
+//  Auth Service (REST API)
+// ════════════════════════════════════════
+const API_KEY = 'AIzaSyDNWq6y7hg2mvCxkX10J_tFy9tmr6KPMpU';
+const PROJECT_ID = 'medi-pflege';
+const AUTH_API = 'https://identitytoolkit.googleapis.com/v1';
+const FIRESTORE_API = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
+const NTFY_PREFIX = 'medi-pflege-2026';
 
-// Init
-document.addEventListener('DOMContentLoaded', () => {
+const Auth = {
+  user: null,
+
+  async load() {
+    const json = localStorage.getItem('medi.auth.user');
+    if (json) {
+      this.user = JSON.parse(json);
+      if (Date.now() > this.user.expiresAt - 5*60*1000) {
+        await this.refresh();
+      }
+    }
+  },
+
+  async login(email, password) {
+    const data = await this.api('accounts:signInWithPassword', {
+      email: email.trim().toLowerCase(), password, returnSecureToken: true,
+    });
+    this.setUser(data);
+    return this.user;
+  },
+
+  async register(email, password, name) {
+    const data = await this.api('accounts:signUp', {
+      email: email.trim().toLowerCase(), password, returnSecureToken: true,
+    });
+    await this.api('accounts:update', {
+      idToken: data.idToken, displayName: name, returnSecureToken: true,
+    });
+    data.displayName = name;
+    this.setUser(data);
+
+    // Caregiver-Profil in Firestore anlegen
+    try {
+      await this.firestoreSet(`caregivers/${data.localId}`, {
+        email:            data.email,
+        displayName:      name,
+        role:             'nurse',
+        assignedPatients: [],
+        createdAt:        new Date().toISOString(),
+      });
+    } catch (e) {
+      console.warn('Profil-Anlage fehlgeschlagen:', e);
+    }
+
+    return this.user;
+  },
+
+  async resetPassword(email) {
+    await this.api('accounts:sendOobCode', {
+      requestType: 'PASSWORD_RESET', email: email.trim().toLowerCase(),
+    });
+  },
+
+  async refresh() {
+    if (!this.user?.refreshToken) return false;
+    try {
+      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${API_KEY}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: `grant_type=refresh_token&refresh_token=${this.user.refreshToken}`,
+      });
+      const data = await res.json();
+      if (data.id_token) {
+        this.user.idToken = data.id_token;
+        this.user.refreshToken = data.refresh_token;
+        this.user.expiresAt = Date.now() + parseInt(data.expires_in)*1000;
+        this.save();
+        return true;
+      }
+    } catch {}
+    return false;
+  },
+
+  setUser(data) {
+    this.user = {
+      uid:          data.localId,
+      email:        data.email,
+      displayName:  data.displayName || '',
+      idToken:      data.idToken,
+      refreshToken: data.refreshToken,
+      expiresAt:    Date.now() + parseInt(data.expiresIn)*1000,
+    };
+    this.save();
+  },
+
+  save() { localStorage.setItem('medi.auth.user', JSON.stringify(this.user)); },
+
+  logout() {
+    this.user = null;
+    localStorage.removeItem('medi.auth.user');
+  },
+
+  async api(endpoint, body) {
+    const res = await fetch(`${AUTH_API}/${endpoint}?key=${API_KEY}`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'API_ERROR');
+    return data;
+  },
+
+  async firestoreGet(path) {
+    if (!this.user) return null;
+    const res = await fetch(`${FIRESTORE_API}/${path}`, {
+      headers: {'Authorization': 'Bearer ' + this.user.idToken},
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error('Firestore GET failed');
+    const data = await res.json();
+    return fromFs(data.fields || {});
+  },
+
+  async firestoreSet(path, data) {
+    if (!this.user) throw new Error('Not authed');
+    const res = await fetch(`${FIRESTORE_API}/${path}`, {
+      method: 'PATCH',
+      headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + this.user.idToken},
+      body: JSON.stringify({fields: toFs(data)}),
+    });
+    if (!res.ok) throw new Error(await res.text());
+  },
+};
+
+function toFs(o) {
+  const r = {};
+  for (const [k,v] of Object.entries(o)) r[k] = toFsVal(v);
+  return r;
+}
+function toFsVal(v) {
+  if (v === null || v === undefined) return {nullValue: null};
+  if (typeof v === 'string')  return {stringValue: v};
+  if (typeof v === 'boolean') return {booleanValue: v};
+  if (typeof v === 'number')  return Number.isInteger(v) ? {integerValue: String(v)} : {doubleValue: v};
+  if (Array.isArray(v))       return {arrayValue: {values: v.map(toFsVal)}};
+  if (typeof v === 'object')  return {mapValue: {fields: toFs(v)}};
+  return {stringValue: String(v)};
+}
+function fromFs(f) {
+  const r = {};
+  for (const [k,v] of Object.entries(f)) r[k] = fromFsVal(v);
+  return r;
+}
+function fromFsVal(v) {
+  if ('stringValue' in v)  return v.stringValue;
+  if ('integerValue' in v) return parseInt(v.integerValue);
+  if ('doubleValue' in v)  return v.doubleValue;
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('nullValue' in v)    return null;
+  if ('arrayValue' in v)   return (v.arrayValue.values||[]).map(fromFsVal);
+  if ('mapValue' in v)     return fromFs(v.mapValue.fields||{});
+  return null;
+}
+
+// ════════════════════════════════════════
+//  UI State
+// ════════════════════════════════════════
+let mode = 'login';
+let patients = [];
+let events = JSON.parse(localStorage.getItem('medi.events') || '[]');
+let eventSources = [];
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Service Worker registrieren
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js').catch(e => console.warn('SW failed:', e));
   }
 
-  if (topic) {
-    document.getElementById('view-setup').classList.remove('active');
-    document.getElementById('view-events').classList.add('active');
-    document.getElementById('tabs').style.display = 'flex';
-    document.getElementById('settings-topic').textContent = topic;
-    connectToNtfy();
-    renderEvents();
+  // Auth laden
+  await Auth.load();
+
+  if (Auth.user) {
+    showApp();
+  } else {
+    showLogin();
+  }
+
+  // PWA-Hinweis: ist sie installiert?
+  if (!window.matchMedia('(display-mode: standalone)').matches) {
+    setTimeout(() => {
+      const banner = document.getElementById('pwa-banner');
+      if (banner && Auth.user) banner.style.display = 'block';
+    }, 1500);
   }
 
   updateNotifStatus();
-
-  // PWA installiert?
-  if (window.matchMedia('(display-mode: standalone)').matches) {
-    document.getElementById('install-banner').classList.remove('show');
-  }
 });
 
-function saveTopic() {
-  const input = document.getElementById('topic-input').value.trim().toLowerCase();
-  if (!input) { toast('⚠️ Bitte Topic-Name eingeben'); return; }
-  if (input.length < 3) { toast('⚠️ Topic-Name zu kurz'); return; }
-  topic = input;
-  localStorage.setItem('medi_topic', topic);
-  document.getElementById('view-setup').classList.remove('active');
-  document.getElementById('view-events').classList.add('active');
-  document.getElementById('tabs').style.display = 'flex';
-  document.getElementById('settings-topic').textContent = topic;
-  requestNotificationPermission();
-  connectToNtfy();
-  renderEvents();
-  toast('✅ Verbunden!');
+// ════════════════════════════════════════
+//  Login / Register
+// ════════════════════════════════════════
+function switchMode() {
+  mode = mode === 'login' ? 'register' : 'login';
+  document.getElementById('register-fields').style.display = mode === 'register' ? '' : 'none';
+  document.getElementById('login-mode-sub').textContent =
+    mode === 'login' ? 'Mit Ihrem Konto anmelden' : 'Neues Konto erstellen';
+  document.getElementById('btn-submit').textContent =
+    mode === 'login' ? '✓ Anmelden' : '🚀 Konto erstellen';
+  document.getElementById('btn-switch').textContent =
+    mode === 'login' ? 'Noch kein Konto? → Registrieren' : '← Zurück zum Login';
+  hideError();
 }
 
-function connectToNtfy() {
-  if (!topic) return;
-  if (eventSource) eventSource.close();
+async function handleAuth() {
+  hideError();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const name = document.getElementById('reg-name').value.trim();
 
-  document.getElementById('header-sub').textContent = 'Verbinde…';
+  if (!email)    { showError('Bitte E-Mail eingeben.'); return; }
+  if (!password) { showError('Bitte Passwort eingeben.'); return; }
+  if (password.length < 6) { showError('Passwort mindestens 6 Zeichen.'); return; }
+  if (mode === 'register' && !name) { showError('Bitte Namen eingeben.'); return; }
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.textContent = mode === 'login' ? 'Anmelden...' : 'Konto wird erstellt...';
+
+  try {
+    if (mode === 'login') await Auth.login(email, password);
+    else                  await Auth.register(email, password, name);
+    showApp();
+  } catch (e) {
+    showError(mapAuthError(e));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = mode === 'login' ? '✓ Anmelden' : '🚀 Konto erstellen';
+  }
+}
+
+async function resetPassword() {
+  const email = document.getElementById('email').value.trim();
+  if (!email) { showError('E-Mail oben eingeben.'); return; }
+  try {
+    await Auth.resetPassword(email);
+    toast('📧 E-Mail gesendet!');
+  } catch (e) {
+    showError(mapAuthError(e));
+  }
+}
+
+function mapAuthError(e) {
+  const m = String(e.message || '').toUpperCase();
+  if (m.includes('EMAIL_NOT_FOUND') || m.includes('INVALID_PASSWORD') || m.includes('INVALID_LOGIN_CREDENTIALS'))
+    return 'E-Mail oder Passwort falsch.';
+  if (m.includes('EMAIL_EXISTS')) return 'E-Mail bereits registriert.';
+  if (m.includes('WEAK_PASSWORD')) return 'Passwort zu schwach.';
+  if (m.includes('INVALID_EMAIL')) return 'Ungültige E-Mail.';
+  if (m.includes('TOO_MANY')) return 'Zu viele Versuche. Bitte später erneut.';
+  return 'Anmeldung fehlgeschlagen.';
+}
+
+function showError(msg) {
+  const el = document.getElementById('err-box');
+  el.textContent = '⚠️ ' + msg;
+  el.style.display = 'block';
+}
+function hideError() { document.getElementById('err-box').style.display = 'none'; }
+
+// ════════════════════════════════════════
+//  App
+// ════════════════════════════════════════
+function showLogin() {
+  document.getElementById('view-login').classList.add('active');
+  document.getElementById('view-patients').classList.remove('active');
+  document.getElementById('view-events').classList.remove('active');
+  document.getElementById('view-settings').classList.remove('active');
+  document.getElementById('tabs').classList.remove('show');
+  document.getElementById('header-sub').textContent = 'Bitte anmelden';
   document.getElementById('status').classList.add('offline');
-
-  // ntfy.sh Server-Sent Events Endpoint
-  const url = `https://ntfy.sh/${encodeURIComponent(topic)}/sse`;
-  eventSource = new EventSource(url);
-
-  eventSource.onopen = () => {
-    document.getElementById('header-sub').textContent = 'Verbunden · ' + topic;
-    document.getElementById('status').classList.remove('offline');
-  };
-
-  eventSource.onmessage = (e) => {
-    try {
-      const data = JSON.parse(e.data);
-      if (data.event === 'message') {
-        addEvent({
-          id: data.id,
-          title: data.title || '💊 Medikament eingenommen',
-          message: data.message || '',
-          time: data.time * 1000,
-        });
-      }
-    } catch {}
-  };
-
-  eventSource.onerror = () => {
-    document.getElementById('header-sub').textContent = 'Verbindung unterbrochen…';
-    document.getElementById('status').classList.add('offline');
-    setTimeout(connectToNtfy, 5000);
-  };
 }
 
-function addEvent(ev) {
-  if (events.find(e => e.id === ev.id)) return;
-  events.unshift(ev);
-  events = events.slice(0, 100);
-  localStorage.setItem('medi_events', JSON.stringify(events));
+async function showApp() {
+  document.getElementById('view-login').classList.remove('active');
+  document.getElementById('view-patients').classList.add('active');
+  document.getElementById('tabs').classList.add('show');
+
+  document.getElementById('settings-name').textContent  = Auth.user.displayName || '–';
+  document.getElementById('settings-email').textContent = Auth.user.email;
+  document.getElementById('header-sub').textContent     = Auth.user.displayName || Auth.user.email;
+  document.getElementById('status').classList.remove('offline');
+
+  await loadPatients();
   renderEvents();
-  showLocalNotification(ev.title, ev.message);
 }
 
-function renderEvents() {
-  const list = document.getElementById('events');
-  const empty = document.getElementById('empty-events');
-  if (events.length === 0) {
-    list.innerHTML = '';
-    empty.style.display = 'block';
+function showTab(btn) {
+  const view = btn.dataset.view;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  btn.classList.add('active');
+}
+
+async function loadPatients() {
+  const caregiver = await Auth.firestoreGet(`caregivers/${Auth.user.uid}`);
+  const ids = caregiver?.assignedPatients || [];
+
+  patients = [];
+  for (const pid of ids) {
+    try {
+      const p = await Auth.firestoreGet(`patients/${pid}`);
+      if (p) patients.push({id: pid, ...p});
+    } catch (e) { console.warn(e); }
+  }
+  patients.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+  renderPatients();
+  subscribeAllPatients();
+}
+
+function renderPatients() {
+  const list = document.getElementById('patient-list');
+  if (patients.length === 0) {
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-emoji">👤</div>
+        <h3>Noch keine Patienten</h3>
+        <p>Patienten werden über die Hauptapp angelegt und zugewiesen.</p>
+      </div>
+    `;
     return;
   }
-  empty.style.display = 'none';
-  list.innerHTML = events.map(e => {
-    const t = new Date(e.time);
-    const today = new Date();
-    const isToday = t.toDateString() === today.toDateString();
-    const dateStr = isToday
-      ? 'Heute ' + t.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
-      : t.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }) + ' ' + t.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  list.innerHTML = patients.map(p => {
+    const initials = (p.name||'?').split(' ').slice(0,2).map(s => s[0]).join('').toUpperCase();
+    const lastEvent = events.find(e => e.patientId === p.id);
+    const subText = lastEvent
+      ? 'Zuletzt: ' + formatTime(lastEvent.time)
+      : (p.roomNumber ? 'Zimmer ' + p.roomNumber : 'Keine Einnahmen');
     return `
-      <div class="event-item">
-        <div class="event-icon">💊</div>
-        <div class="event-body">
-          <div class="event-title">${escapeHtml(e.title)}</div>
-          <div class="event-sub">${escapeHtml(e.message)}</div>
+      <div class="patient-card" onclick="showPatient('${p.id}')">
+        <div class="patient-avatar">${initials}</div>
+        <div class="patient-info">
+          <div class="patient-name">${escapeHtml(p.name||'Ohne Namen')}</div>
+          <div class="patient-meta">${subText}</div>
         </div>
-        <div class="event-time">${dateStr}</div>
+        <div class="patient-badge">●</div>
       </div>
     `;
   }).join('');
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+function showPatient(id) {
+  const p = patients.find(x => x.id === id);
+  if (!p) return;
+  toast(`👤 ${p.name}\n(Detail-Ansicht kommt bald)`);
 }
 
-async function requestNotificationPermission() {
-  if (!('Notification' in window)) {
-    toast('⚠️ Browser unterstützt keine Benachrichtigungen');
+// ════════════════════════════════════════
+//  Realtime Events via ntfy SSE
+// ════════════════════════════════════════
+function subscribeAllPatients() {
+  // Alle alten Verbindungen schließen
+  eventSources.forEach(es => es.close());
+  eventSources = [];
+
+  patients.forEach(p => {
+    const topic = `${NTFY_PREFIX}-${p.id}`;
+    const url = `https://ntfy.sh/${topic}/sse`;
+    const es = new EventSource(url);
+
+    es.onmessage = (msgEv) => {
+      try {
+        const data = JSON.parse(msgEv.data);
+        if (data.event === 'message') {
+          addEvent({
+            id:          data.id,
+            patientId:   p.id,
+            patientName: p.name,
+            title:       data.title || '💊 Medikament',
+            message:     data.message || '',
+            time:        (data.time || Math.floor(Date.now()/1000)) * 1000,
+          });
+        }
+      } catch {}
+    };
+    eventSources.push(es);
+  });
+}
+
+function addEvent(ev) {
+  if (events.find(e => e.id === ev.id)) return;
+  events.unshift(ev);
+  events = events.slice(0, 200);
+  localStorage.setItem('medi.events', JSON.stringify(events));
+  renderEvents();
+  renderPatients();
+  showLocalNotification(ev.title, ev.message);
+}
+
+function renderEvents() {
+  const list = document.getElementById('events-list');
+  if (events.length === 0) {
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-emoji">📋</div>
+        <h3>Noch keine Einträge</h3>
+        <p>Hier erscheinen alle Einnahme-Bestätigungen Ihrer Patienten.</p>
+      </div>
+    `;
     return;
   }
+  list.innerHTML = events.slice(0, 50).map(e => {
+    const isTaken = e.title.includes('✅') || (e.message||'').includes('eingenommen');
+    const cls = isTaken ? '' : ((e.message||'').includes('verpasst') ? 'missed' : 'skipped');
+    const icon = isTaken ? '✅' : '⏭️';
+    return `
+      <div class="event-item ${cls}">
+        <div class="event-icon">${icon}</div>
+        <div class="event-body">
+          <div class="event-title">${escapeHtml(e.title)}</div>
+          <div class="event-sub">${escapeHtml(e.message)}</div>
+        </div>
+        <div class="event-time">${formatTime(e.time)}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function formatTime(ts) {
+  const d = new Date(ts);
+  const today = new Date();
+  if (d.toDateString() === today.toDateString()) {
+    return d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
+  }
+  return d.toLocaleDateString('de-DE', {day:'numeric', month:'short'}) + ' ' +
+         d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit'});
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ════════════════════════════════════════
+//  Push-Benachrichtigungen
+// ════════════════════════════════════════
+async function requestPush() {
+  if (!('Notification' in window)) { toast('⚠️ Browser unterstützt das nicht'); return; }
   const perm = await Notification.requestPermission();
   updateNotifStatus();
   if (perm === 'granted') toast('✅ Benachrichtigungen aktiviert');
+  else toast('⚠️ Benachrichtigungen blockiert');
 }
 
 function updateNotifStatus() {
   const el = document.getElementById('notif-status');
-  if (!('Notification' in window)) {
-    el.textContent = '❌ Nicht unterstützt'; return;
-  }
-  if (Notification.permission === 'granted') {
-    el.textContent = '✅ Aktiviert';
-  } else if (Notification.permission === 'denied') {
-    el.textContent = '❌ Blockiert — in Einstellungen erlauben';
-  } else {
-    el.textContent = '⏳ Noch nicht erlaubt';
-  }
+  if (!('Notification' in window)) { el.textContent = '❌ Nicht unterstützt'; return; }
+  if (Notification.permission === 'granted') el.textContent = '✅ Aktiviert';
+  else if (Notification.permission === 'denied') el.textContent = '❌ Blockiert';
+  else el.textContent = '⏳ Noch nicht erlaubt';
 }
 
 function showLocalNotification(title, body) {
   if (Notification.permission !== 'granted') return;
   if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-    navigator.serviceWorker.controller.postMessage({
-      type: 'SHOW_NOTIFICATION', title, body,
-    });
+    navigator.serviceWorker.controller.postMessage({type:'SHOW_NOTIFICATION', title, body});
   } else {
-    try {
-      new Notification(title, { body, vibrate: [300, 100, 300] });
-    } catch {}
+    try { new Notification(title, {body, vibrate:[300,100,300]}); } catch {}
   }
 }
 
 async function testNotification() {
-  if (Notification.permission !== 'granted') {
-    await requestNotificationPermission();
-  }
-  showLocalNotification('🧪 Test-Benachrichtigung', 'So sieht eine Einnahme-Bestätigung aus!');
-  // Auch in Verlauf hinzufügen
-  addEvent({
-    id: 'test-' + Date.now(),
-    title: '🧪 Test-Benachrichtigung',
-    message: 'So sieht eine echte Einnahme aus.',
-    time: Date.now(),
-  });
+  if (Notification.permission !== 'granted') await requestPush();
+  showLocalNotification('🧪 Test-Benachrichtigung', 'Push-Verbindung funktioniert!');
   toast('✅ Test gesendet');
 }
 
-function resetApp() {
-  if (!confirm('Topic zurücksetzen? Verlauf wird gelöscht.')) return;
-  localStorage.clear();
-  if (eventSource) eventSource.close();
+function logout() {
+  if (!confirm('Wirklich abmelden?')) return;
+  eventSources.forEach(es => es.close());
+  Auth.logout();
   location.reload();
-}
-
-function showTab(name) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('view-' + name).classList.add('active');
-  event.currentTarget.classList.add('active');
 }
 
 function toast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  setTimeout(() => t.classList.remove('show'), 2800);
 }
 </script>
 </body>
